@@ -11,10 +11,12 @@ credits the original author and links the original code, and an entry in
 | Game | Description | Original author |
 | ---- | ----------- | --------------- |
 | [contest-elim](games/contest-elim) | Dice elimination contest, in the terminal | corpusc |
+| [gem-vault](games/gem-vault) | A maze chase with drones and three mazes, built on the Pacman engine | galah4d (engine) |
 
 The old sources are in [skycoin/cx-games](https://github.com/skycoin/cx-games)
 (2021). `tools/cxmigrate` rewrites old CX source to the current language and
-lists what it cannot fix.
+lists what it cannot fix, and `tools/mazegen` writes the mazes of gem-vault.
+`scripts/playground-sync.sh` copies the games into a playground checkout.
 
 ## Tests
 

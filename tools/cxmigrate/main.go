@@ -147,8 +147,15 @@ func main() {
 	for _, f := range found {
 		fmt.Println("manual:", f)
 	}
-	if *check != "" && len(written) > 0 {
-		args := append([]string{"--ast", "--enable=" + *enable}, written...)
+	if *check != "" && (*write || *outDir != "") {
+		args := []string{"--ast", "--enable=" + *enable}
+		for _, path := range paths {
+			if *write {
+				args = append(args, path)
+			} else {
+				args = append(args, filepath.Join(*outDir, names[path]))
+			}
+		}
 		out, _ := exec.Command(*check, args...).CombinedOutput()
 		for _, line := range strings.Split(string(out), "\n") {
 			if strings.HasPrefix(line, "error:") {
