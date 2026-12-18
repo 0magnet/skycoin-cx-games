@@ -26,9 +26,10 @@ var gameList = map[string]game{
 		enable: "file,clock,random",
 		stdin:  "1\n2\n3\ndone\n\n\n\n\n\n\n\n\n\n\n", want: "WINNER chose #",
 	},
-	"gem-vault": {enable: "file,clock,random,graphics"},
-	"font-demo": {enable: "file,clock,random,graphics"},
-	"snake":     {enable: "file,clock,random,graphics"},
+	"gem-vault":  {enable: "file,clock,random,graphics"},
+	"font-demo":  {enable: "file,clock,random,graphics"},
+	"snake":      {enable: "file,clock,random,graphics"},
+	"flappy-cat": {enable: "file,clock,random,graphics"},
 }
 
 func cxBinary(t *testing.T) string {
