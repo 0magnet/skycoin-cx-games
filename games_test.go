@@ -30,6 +30,7 @@ var gameList = map[string]game{
 	"font-demo":  {enable: "file,clock,random,graphics"},
 	"snake":      {enable: "file,clock,random,graphics"},
 	"flappy-cat": {enable: "file,clock,random,graphics"},
+	"dropstack":  {enable: "file,clock,random,graphics"},
 }
 
 func cxBinary(t *testing.T) string {

@@ -14,6 +14,7 @@ credits the original author and links the original code, and an entry in
 | [gem-vault](games/gem-vault) | A maze chase with drones and three mazes, built on the Pacman engine | galah4d (engine) |
 | [snake](games/snake) | The classic snake game | Lunier |
 | [flappy-cat](games/flappy-cat) | A flappy-bird style game | atang152 |
+| [dropstack](games/dropstack) | A falling-block puzzle, after CXtris | corpusc (CXtris) |
 | [font-demo](games/font-demo) | A demo of the bitmapfont library, not a game | new |
 
 ## Libraries
