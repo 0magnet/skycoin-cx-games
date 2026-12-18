@@ -5,27 +5,28 @@
 package games
 
 import (
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 )
 
 type game struct {
-	name   string
-	files  []string
 	enable string
 	// stdin and want run the game and check its output, empty for a graphical game.
 	stdin string
 	want  string
 }
 
-var gameList = []game{
-	{
-		name: "contest-elim", files: []string{"main.cx"}, enable: "file,clock,random",
-		stdin: "1\n2\n3\ndone\n\n\n\n\n\n\n\n\n\n\n", want: "WINNER chose #",
+var gameList = map[string]game{
+	"contest-elim": {
+		enable: "file,clock,random",
+		stdin:  "1\n2\n3\ndone\n\n\n\n\n\n\n\n\n\n\n", want: "WINNER chose #",
 	},
+	"gem-vault": {enable: "file,clock,random,graphics"},
 }
 
 func cxBinary(t *testing.T) string {
@@ -36,14 +37,46 @@ func cxBinary(t *testing.T) string {
 	return cx
 }
 
+// sources lists the .cx files of a game, main.cx first.
+func sources(t *testing.T, name string) []string {
+	var files []string
+	root := filepath.Join("games", name)
+	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+		if err == nil && !entry.IsDir() && strings.HasSuffix(path, ".cx") {
+			files = append(files, path)
+		}
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sort.Slice(files, func(i, j int) bool {
+		main := filepath.Join(root, "main.cx")
+		if (files[i] == main) != (files[j] == main) {
+			return files[i] == main
+		}
+		return files[i] < files[j]
+	})
+	return files
+}
+
+func TestEveryGameIsListed(t *testing.T) {
+	entries, err := os.ReadDir("games")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		if _, ok := gameList[e.Name()]; !ok && e.IsDir() {
+			t.Errorf("games/%s is not in gameList", e.Name())
+		}
+	}
+}
+
 func TestGamesCompile(t *testing.T) {
 	cx := cxBinary(t)
-	for _, g := range gameList {
-		t.Run(g.name, func(t *testing.T) {
-			args := []string{"--ast", "--enable=" + g.enable}
-			for _, f := range g.files {
-				args = append(args, filepath.Join("games", g.name, f))
-			}
+	for name, g := range gameList {
+		t.Run(name, func(t *testing.T) {
+			args := append([]string{"--ast", "--enable=" + g.enable}, sources(t, name)...)
 			out, err := exec.Command(cx, args...).CombinedOutput()
 			if err != nil || strings.Contains(string(out), "error:") {
 				t.Fatalf("cx --ast failed: %v\n%s", err, out)
@@ -54,15 +87,12 @@ func TestGamesCompile(t *testing.T) {
 
 func TestGamesRun(t *testing.T) {
 	cx := cxBinary(t)
-	for _, g := range gameList {
+	for name, g := range gameList {
 		if g.want == "" {
 			continue
 		}
-		t.Run(g.name, func(t *testing.T) {
-			args := []string{"--enable=" + g.enable}
-			for _, f := range g.files {
-				args = append(args, filepath.Join("games", g.name, f))
-			}
+		t.Run(name, func(t *testing.T) {
+			args := append([]string{"--enable=" + g.enable}, sources(t, name)...)
 			cmd := exec.Command(cx, args...)
 			cmd.Stdin = strings.NewReader(g.stdin)
 			out, err := cmd.CombinedOutput()
