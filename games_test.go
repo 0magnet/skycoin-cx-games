@@ -28,6 +28,7 @@ var gameList = map[string]game{
 	},
 	"gem-vault": {enable: "file,clock,random,graphics"},
 	"font-demo": {enable: "file,clock,random,graphics"},
+	"snake":     {enable: "file,clock,random,graphics"},
 }
 
 func cxBinary(t *testing.T) string {

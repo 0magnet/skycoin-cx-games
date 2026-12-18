@@ -16,6 +16,7 @@ var width f32 = bitmapfont.TextWidth("SCORE: 120", 0.0125)
 text with its top left corner at x and y. A font pixel is pixelWidth by
 pixelHeight in the units of the current projection, and a negative
 pixelHeight is for a projection where y goes up, such as the default one.
+TextDraw binds texture 0 first, and leaves the model view matrix as it is.
 A glyph is 5 pixels wide with 1 pixel between glyphs. Capitals, digits and
 `! " # % ' ( ) * + , - . / : ; < = > ? [ ] _ |` are drawn, a lowercase
 letter draws as its capital, and any other character as a blank.
