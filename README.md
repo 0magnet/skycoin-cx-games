@@ -12,11 +12,20 @@ credits the original author and links the original code, and an entry in
 | ---- | ----------- | --------------- |
 | [contest-elim](games/contest-elim) | Dice elimination contest, in the terminal | corpusc |
 | [gem-vault](games/gem-vault) | A maze chase with drones and three mazes, built on the Pacman engine | galah4d (engine) |
+| [font-demo](games/font-demo) | A demo of the bitmapfont library, not a game | new |
+
+## Libraries
+
+| Library | Description |
+| ------- | ----------- |
+| [bitmapfont](libs/bitmapfont) | A 5 by 7 pixel text font that works in the browser, where sys/gltext does not |
 
 The old sources are in [skycoin/cx-games](https://github.com/skycoin/cx-games)
 (2021). `tools/cxmigrate` rewrites old CX source to the current language and
-lists what it cannot fix, and `tools/mazegen` writes the mazes of gem-vault.
-`scripts/playground-sync.sh` copies the games into a playground checkout.
+lists what it cannot fix, `tools/mazegen` writes the mazes of gem-vault and `tools/fontgen` the glyphs of
+bitmapfont. `scripts/playground-sync.sh` copies the games into a playground
+checkout, and `scripts/libs-sync.sh` copies each library into the games that
+use it.
 
 ## Tests
 
