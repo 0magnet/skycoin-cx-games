@@ -27,6 +27,7 @@ var gameList = map[string]game{
 		stdin:  "1\n2\n3\ndone\n\n\n\n\n\n\n\n\n\n\n", want: "WINNER chose #",
 	},
 	"gem-vault": {enable: "file,clock,random,graphics"},
+	"font-demo": {enable: "file,clock,random,graphics"},
 }
 
 func cxBinary(t *testing.T) string {
@@ -68,6 +69,24 @@ func TestEveryGameIsListed(t *testing.T) {
 	for _, e := range entries {
 		if _, ok := gameList[e.Name()]; !ok && e.IsDir() {
 			t.Errorf("games/%s is not in gameList", e.Name())
+		}
+	}
+}
+
+// A copy of a library in a game must equal the source of record in libs.
+func TestLibraryCopiesAreCurrent(t *testing.T) {
+	libs, _ := filepath.Glob("libs/*")
+	for _, lib := range libs {
+		copies, _ := filepath.Glob(filepath.Join("games", "*", filepath.Base(lib)))
+		for _, dir := range copies {
+			files, _ := filepath.Glob(filepath.Join(lib, "*.cx"))
+			for _, f := range files {
+				want, _ := os.ReadFile(f)
+				got, err := os.ReadFile(filepath.Join(dir, filepath.Base(f)))
+				if err != nil || string(got) != string(want) {
+					t.Errorf("%s differs from %s, run scripts/libs-sync.sh", dir, f)
+				}
+			}
 		}
 	}
 }
