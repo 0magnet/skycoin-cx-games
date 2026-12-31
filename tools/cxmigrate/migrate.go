@@ -17,14 +17,14 @@ var builtinPackages = map[string]bool{
 }
 
 var stringRenames = map[string]string{
-	"concat": "Concatenation", "i8": "ParseDecimalI8", "i16": "ParseDecimalI16",
-	"i32": "ParseDecimalI32", "i64": "ParseDecimalI64", "ui8": "ParseDecimalUI8",
-	"ui16": "ParseDecimalUI16", "ui32": "ParseDecimalUI32", "ui64": "ParseDecimalUI64",
+	"concat": "Concatenate", "i8": "ParseDecimalI8", "i16": "ParseDecimalI16",
+	"i32": "ParseDecimalI32", "i64": "ParseDecimalI64", "ui8": "ParseDecimalUi8",
+	"ui16": "ParseDecimalUi16", "ui32": "ParseDecimalUi32", "ui64": "ParseDecimalUi64",
 	"f32": "ParseFloatF32", "f64": "ParseFloatF64", "print": "PrintLine",
-	"substr": "SubstringByByteRange", "index": "ByteIndexOfFirstSubstring",
-	"lastindex": "ByteIndexOfLastSubstring", "trimspace": "TrimSurroundingWhitespace",
-	"equal_by_value": "EqualityByByteValue", "equal_by_pointer": "EqualityByHeapPointer",
-	"compare_by_value": "OrderingByByteValue", "eq": "EqualityByByteValue",
+	"substr": "CopySubstringByByteRange", "index": "FindFirstSubstringByteIndex",
+	"lastindex": "FindLastSubstringByteIndex", "trimspace": "TrimSurroundingWhitespace",
+	"equal_by_value": "CheckBytesEqual", "equal_by_pointer": "CheckHeapPointersEqual",
+	"compare_by_value": "CompareBytesOrder", "eq": "CheckBytesEqual",
 }
 
 type edit struct {
@@ -117,12 +117,12 @@ func pass(p *project, f *parsedFile) []edit {
 				if to, ok := stringRenames[name]; ok {
 					text := "string." + to
 					if name == "eq" {
-						text = "string.EqualityByByteValue"
+						text = "string.CheckBytesEqual"
 					}
 					edits = append(edits, edit{t.start, toks[i+2].end, text})
 				}
 				if name == "uneq" {
-					edits = append(edits, edit{t.start, toks[i+2].end, "!string.EqualityByByteValue"})
+					edits = append(edits, edit{t.start, toks[i+2].end, "!string.CheckBytesEqual"})
 				}
 				continue
 			}
@@ -356,7 +356,7 @@ func (f *parsedFile) stringEdits(p *project, fi *funcInfo) []edit {
 			}
 			text := f.text(ops[0][0], ops[0][1])
 			for _, o := range ops[1:] {
-				text = "string.Concatenation(" + text + ", " + f.text(o[0], o[1]) + ")"
+				text = "string.Concatenate(" + text + ", " + f.text(o[0], o[1]) + ")"
 			}
 			edits = append(edits, edit{toks[ls].start, toks[end].end, text})
 			continue
@@ -367,7 +367,7 @@ func (f *parsedFile) stringEdits(p *project, fi *funcInfo) []edit {
 		if ls > 0 && tightOperator(toks[ls-1].text) || re+1 < len(toks) && tightOperator(toks[re+1].text) {
 			continue
 		}
-		text := "string.EqualityByByteValue(" + f.text(ls, k-1) + ", " + f.text(k+1, re) + ")"
+		text := "string.CheckBytesEqual(" + f.text(ls, k-1) + ", " + f.text(k+1, re) + ")"
 		if op == "!=" {
 			text = "!" + text
 		}

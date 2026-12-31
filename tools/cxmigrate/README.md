@@ -18,7 +18,7 @@ What it rewrites:
 - old imports (`gl`, `glfw`, `gltext`, `al`, `os`, `time`) to `sys/...`,
   and adds the `sys/` import of a built-in package a file uses without one
 - `str.*` functions to the `string.*` names, and `==`, `!=` and `+` on
-  strings to `string.EqualityByByteValue` and `string.Concatenation`
+  strings to `string.CheckBytesEqual` and `string.Concatenate`
   where an operand is a string literal or a variable, parameter, function
   or field declared `str`
 - the `global` statement at the top of every function, including

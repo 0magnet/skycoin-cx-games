@@ -87,7 +87,7 @@ func findings(p *project, f *parsedFile) []finding {
 			case pkg == "os" && fn == "Getwd", pkg == "os" && fn == "GetWorkingDirectory":
 				add(k, "os.%s, use a relative asset path so the game runs in the browser", fn)
 			case pkg == "str" && (fn == "lt" || fn == "lteq" || fn == "gt" || fn == "gteq"):
-				add(k, "str.%s has no direct replacement, use string.OrderingByByteValue", fn)
+				add(k, "str.%s has no direct replacement, use string.CompareBytesOrder", fn)
 			}
 		}
 	}

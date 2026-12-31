@@ -48,8 +48,8 @@ func TestMigrateRewritesOldSource(t *testing.T) {
 		`import "sys/string"`,
 		"\tglobal app.Count, name, score\n",
 		`string.PrintLine("hi")`,
-		`string.EqualityByByteValue(name, "x") || !string.EqualityByByteValue(name, "y")`,
-		`string.Concatenation(name, "!")`,
+		`string.CheckBytesEqual(name, "x") || !string.CheckBytesEqual(name, "y")`,
+		`string.Concatenate(name, "!")`,
 		"func other () (out i32) {\n\tglobal score\n\tout = score",
 	} {
 		if !strings.Contains(got, want) {
