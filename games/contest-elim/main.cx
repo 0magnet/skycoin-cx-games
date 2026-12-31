@@ -115,7 +115,7 @@ func printBottomText () {
 
 func done () (out bool) {
 	global inputNumber
-	if string.EqualityByByteValue(inputNumber, "Done") || string.EqualityByByteValue(inputNumber, "done") || string.EqualityByByteValue(inputNumber, "DONE") {
+	if string.CheckBytesEqual(inputNumber, "Done") || string.CheckBytesEqual(inputNumber, "done") || string.CheckBytesEqual(inputNumber, "DONE") {
 
 		out = true
 	}

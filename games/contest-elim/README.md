@@ -11,7 +11,7 @@ https://github.com/skycoin/cx-games/tree/main/contest-elim
 What changed in this port:
 
 - imports, `str.*` functions and string comparisons use the current names
-  (`sys/string`, `string.PrintLine`, `string.EqualityByByteValue`)
+  (`sys/string`, `string.PrintLine`, `string.CheckBytesEqual`)
 - every function declares the globals it uses with a `global` statement
 - the source moved from `cmd/main.cx` to `main.cx`
 

@@ -129,7 +129,7 @@ func coords2position(line i32, column i32) (position graphical2d.Position2D) {
 */
 func mazeItem(maze i32, line i32, column i32) (item_type i32) {
   global GATE_CELL, MAZE_LINES, PATH_CELL, PATH_CELL_WITH_COIL, PATH_CELL_WITH_GEM, WALL_CELL, y_cells
-  var bytes []ui8 = string.BytesOfString(MAZE_LINES[maze * y_cells + line])
+  var bytes []ui8 = string.ConvertStringToBytes(MAZE_LINES[maze * y_cells + line])
   var c i32 = ui8.i32(bytes[column])
   item_type = WALL_CELL
   if c == 46 {
